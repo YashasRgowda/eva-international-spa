@@ -100,7 +100,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=2400&q=80" imagesrcset="https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1200&q=80 1200w, https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1800&q=80 1800w, https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=2400&q=80 2400w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
-  <link rel="stylesheet" href="css/style.css?v=20261218">
+  <link rel="stylesheet" href="css/style.css?v=20261218b">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -564,6 +564,53 @@
           </div>
         </div>
       </div>
+      <div class="enquiry container" id="enquiry">
+        <div class="enquiry__head">
+          <p class="kicker" data-reveal>Send an Enquiry</p>
+          <h2 class="title" data-reveal>Plan Your <br><em>Visit</em></h2>
+          <p class="body" data-reveal>Tell us what you are looking for. WhatsApp opens with your enquiry ready, and all you do is press send.</p>
+        </div>
+        <form class="enquiry__form" id="enquiryForm" autocomplete="on" data-reveal>
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Massage</span>
+            <select name="massage" id="enquiryMassage" required>
+              <option value="" selected disabled>Choose a massage</option>
+              <option>Deep Tissue Massage</option>
+              <option>Swedish Massage</option>
+              <option>Thai Massage</option>
+              <option>Aromatherapy Massage</option>
+              <option>Balinese Massage</option>
+              <option>Body Scrub</option>
+              <option>Couples Spa</option>
+              <option>Jacuzzi</option>
+              <option>Not sure, please suggest</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Preferred date (optional)</span>
+            <input type="date" name="date">
+          </label>
+          <label class="field">
+            <span>Preferred time (optional)</span>
+            <select name="time">
+              <option value="" selected>Any time</option>
+              <option>Morning (9 AM — 12 PM)</option>
+              <option>Afternoon (12 — 4 PM)</option>
+              <option>Evening (4 — 7 PM)</option>
+              <option>Night (7 — 10 PM)</option>
+            </select>
+          </label>
+          <label class="field field--wide">
+            <span>Message (optional)</span>
+            <textarea name="message" rows="2" maxlength="500" placeholder="Anything you would like us to know"></textarea>
+          </label>
+          <button class="btn btn--solid enquiry__send" type="submit"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Send Enquiry on WhatsApp</button>
+        </form>
+      </div>
     </section>
 
     <!-- ============ NEARBY AREAS ============ -->
@@ -712,7 +759,7 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=20261218"></script>
-  <script type="module" src="js/content.js?v=20261218"></script>
+  <script src="js/main.js?v=20261218b"></script>
+  <script type="module" src="js/content.js?v=20261218b"></script>
 </body>
 </html>

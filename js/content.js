@@ -126,6 +126,16 @@ function applyServices(s) {
     </li>`).join("");
   window.evaReveal ? window.evaReveal($$(".ritual", list)) : $$(".ritual", list).forEach((el) => el.classList.add("is-in"));
 
+  // The enquiry form lists the same massages.
+  const select = $("#enquiryMassage");
+  if (select) {
+    const keep = select.value;
+    select.innerHTML = select.options[0].outerHTML
+      + visible.map((it) => `<option>${esc(it.name)}</option>`).join("")
+      + "<option>Not sure, please suggest</option>";
+    select.value = [...select.options].some((o) => o.value === keep) ? keep : "";
+  }
+
   // Footer shows the first four.
   const col = $$(".footer__col")[0];
   if (col) {

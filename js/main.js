@@ -160,7 +160,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   // Stagger siblings that reveal together.
-  $$(".world__head, .stories__head, .story__text, .rituals__head, .breathe__content, .visit__text, .voices .container-narrow, .areas__head, .areas__foot, .faq__head").forEach((group) => {
+  $$(".world__head, .stories__head, .story__text, .rituals__head, .breathe__content, .visit__text, .voices .container-narrow, .enquiry__head, .areas__head, .areas__foot, .faq__head").forEach((group) => {
     $$("[data-reveal]", group).forEach((el, i) => el.style.setProperty("--d", `${i * 0.09}s`));
   });
   $$(".ritual").forEach((el, i) => el.style.setProperty("--d", `${(i % 4) * 0.06}s`));
@@ -340,13 +340,47 @@
     call: "AW-17019901116/DRvNCLP9770dELyp3LM_",     // "Click to call (4)"
     whatsapp: "AW-17019901116/XIfnCKfn9r0dELyp3LM_", // "Contact (1)"
   };
+  const countLead = (kind) => {
+    if (typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: CONVERSIONS[kind], value: 1.0, currency: "INR" });
+  };
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a[href]");
-    if (!link || typeof window.gtag !== "function") return;
+    if (!link) return;
     const kind = link.matches('[href^="tel:"]') ? "call"
       : link.matches('[href*="wa.me/"]:not(.credit__pill)') ? "whatsapp" // the pill is svayam.ai's own chat
       : null;
-    if (kind) window.gtag("event", "conversion", { send_to: CONVERSIONS[kind], value: 1.0, currency: "INR" });
+    if (kind) countLead(kind);
+  });
+
+  /* ---------- Contact section: the enquiry goes out as a WhatsApp message ---------- */
+  const enquiry = $("#enquiryForm");
+  const now = new Date();
+  enquiry.date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  const formatDate = (value) => {
+    const [y, m, d] = value.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  };
+
+  enquiry.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = enquiry.elements;
+    const text = [
+      "Hello EVA, I have an enquiry.",
+      "",
+      `Name: ${f.name.value.trim()}`,
+      `Massage: ${f.massage.value}`,
+      f.date.value && `Date: ${formatDate(f.date.value)}`,
+      f.time.value && `Time: ${f.time.value}`,
+      f.message.value.trim() && `Message: ${f.message.value.trim()}`,
+    ].filter((line, i) => line || i === 1).join("\n");
+    // Same number as the WhatsApp button, which follows the admin panel.
+    const url = `${floatWa.href.split("?")[0]}?text=${encodeURIComponent(text)}`;
+    countLead("whatsapp");
+    // In-app browsers (Instagram, Facebook) often block new windows; open WhatsApp in this tab instead.
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = url;
   });
 
   $("#year").textContent = String(new Date().getFullYear());
