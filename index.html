@@ -10,6 +10,14 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-P4V3JQ9C');</script>
   <!-- End Google Tag Manager -->
+  <!-- Google tag (Google Ads). The clicks it counts are set up at the end of js/main.js. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17019901116"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17019901116');
+  </script>
   <title>EVA International Spa — Luxury Spa &amp; Massage Centre in Koramangala, Bengaluru</title>
   <meta name="description" content="Luxury spa and massage centre in Koramangala 7th Block, Bengaluru. Deep Tissue, Swedish, Thai, Aromatherapy and Balinese massages, Couples Spa and Jacuzzi. Book by call or WhatsApp.">
   <meta name="theme-color" content="#1d1612">
@@ -92,7 +100,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=2400&q=80" imagesrcset="https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1200&q=80 1200w, https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1800&q=80 1800w, https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=2400&q=80 2400w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
-  <link rel="stylesheet" href="css/style.css?v=9e5a132">
+  <link rel="stylesheet" href="css/style.css?v=20261218">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -149,7 +157,7 @@
     <div class="header__right">
       <a href="tel:+918884666184" class="header__call">Call +91 88846 66184</a>
       <a href="tel:+918884666184" class="header__phone" aria-label="Call EVA on +91 88846 66184"><svg aria-hidden="true"><use href="#phone"/></svg></a>
-      <button class="btn header__reserve" data-reserve>Book Now</button>
+      <a class="btn header__reserve" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
     </div>
   </header>
 
@@ -161,7 +169,7 @@
           <span class="menu-toggle__icon"><i></i><i></i></span>
           <span class="menu-toggle__label">Close</span>
         </button>
-        <button class="btn menu__reserve" data-reserve>Book Now</button>
+        <a class="btn menu__reserve" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
       </div>
 
       <nav class="menu__nav" aria-label="Main">
@@ -173,7 +181,7 @@
       </nav>
 
       <div class="menu__actions">
-        <button class="btn menu__book" data-reserve>Book Now</button>
+        <a class="btn menu__book" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
         <div class="menu__quick">
           <a href="tel:+918884666184"><svg aria-hidden="true"><use href="#phone"/></svg>Call</a>
           <a href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a>
@@ -258,34 +266,9 @@
         </h1>
         <p class="hero__lead">Relaxing massage therapies, luxury wellness treatments and a peaceful environment designed to help you unwind from everyday stress.</p>
 
-        <form class="booking" id="heroBooking" autocomplete="off">
-          <label class="booking__field">
-            <span class="booking__label">Massage</span>
-            <select name="ritual">
-              <option value="" selected disabled>Choose a massage</option>
-              <option>Deep Tissue Massage</option>
-              <option>Swedish Massage</option>
-              <option>Thai Massage</option>
-              <option>Aromatherapy Massage</option>
-              <option>Balinese Massage</option>
-              <option>Body Scrub</option>
-              <option>Couples Spa</option>
-              <option>Jacuzzi</option>
-              <option>Not sure, please suggest</option>
-            </select>
-          </label>
-          <span class="booking__divider"></span>
-          <label class="booking__field">
-            <span class="booking__label">Day</span>
-            <select name="day" id="heroDay">
-              <option value="" selected disabled>Choose a day</option>
-            </select>
-          </label>
-          <button class="booking__btn" type="submit">
-            <span>Book Now</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-          </button>
-        </form>
+        <div class="hero__book">
+          <a class="btn hero__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Book Now on WhatsApp</a>
+        </div>
         <p class="hero__help">or call <a href="tel:+918884666184">+91 88846 66184</a></p>
       </div>
 
@@ -310,7 +293,7 @@
           <img class="showcase__img" data-src="https://images.unsplash.com/photo-1604478578618-57d582bfb230?auto=format&fit=crop&w=1800&q=80" alt="Relaxing bath">
           <img class="showcase__img" data-src="https://images.unsplash.com/photo-1765745520336-88acf0b84fe4?auto=format&fit=crop&w=1800&q=80" alt="Changing lounge">
           <p class="showcase__count" aria-hidden="true"><span id="showCount">01</span> / 04</p>
-          <button class="btn btn--light showcase__cta" data-reserve>Book Now</button>
+          <a class="btn btn--light showcase__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
         </div>
         <div class="showcase__bar">
           <div class="showcase__caption">
@@ -382,7 +365,7 @@
           <h3 class="title" data-reveal>Relax <br>Together</h3>
           <p class="body" data-reveal>Share a relaxing couples spa experience with someone special: two massages, side by side, in a private room designed for two. The perfect treat for dates, anniversaries and special occasions.</p>
           <p class="body" data-reveal>Finish with a warm Jacuzzi and let the evening slow down.</p>
-          <button class="link" data-reserve data-ritual="Couples Spa" data-reveal>Book for two</button>
+          <a class="link" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Couples%20Spa." target="_blank" rel="noopener" data-reveal>Book for two</a>
         </div>
       </section>
     </div>
@@ -405,7 +388,7 @@
           </div>
           <p class="ritual__desc">Focused, slow-pressure techniques that target deeper muscle tension. Ideal for muscle tightness after long working hours or physical activity.</p>
           <span class="ritual__time">60 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Deep Tissue Massage" aria-label="Book Deep Tissue Massage">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Deep%20Tissue%20Massage." target="_blank" rel="noopener" aria-label="Book Deep Tissue Massage">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1639162906614-0603b0ae95fd?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">02</span>
@@ -416,7 +399,7 @@
           </div>
           <p class="ritual__desc">Gentle, flowing strokes designed to relax your entire body. A classic full-body massage for those looking to unwind and refresh.</p>
           <span class="ritual__time">60 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Swedish Massage" aria-label="Book Swedish Massage">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Swedish%20Massage." target="_blank" rel="noopener" aria-label="Book Swedish Massage">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1745327883508-b6cd32e5dde5?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">03</span>
@@ -427,7 +410,7 @@
           </div>
           <p class="ritual__desc">Traditional Thai techniques with assisted stretching and pressure-point movements that release stiffness and improve flexibility.</p>
           <span class="ritual__time">90 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Thai Massage" aria-label="Book Thai Massage">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Thai%20Massage." target="_blank" rel="noopener" aria-label="Book Thai Massage">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">04</span>
@@ -438,7 +421,7 @@
           </div>
           <p class="ritual__desc">A soothing massage with aromatic essential oils. Gentle movements create a calming experience for your body and mind.</p>
           <span class="ritual__time">60 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Aromatherapy Massage" aria-label="Book Aromatherapy Massage">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Aromatherapy%20Massage." target="_blank" rel="noopener" aria-label="Book Aromatherapy Massage">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1775133262667-316bd4d9e5b5?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">05</span>
@@ -449,7 +432,7 @@
           </div>
           <p class="ritual__desc">Inspired by traditional Indonesian techniques, combining gentle stretching, pressure points and warm oil for a relaxing full-body experience.</p>
           <span class="ritual__time">90 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Balinese Massage" aria-label="Book Balinese Massage">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Balinese%20Massage." target="_blank" rel="noopener" aria-label="Book Balinese Massage">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1760722974657-f64bce2f9cc5?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">06</span>
@@ -460,7 +443,7 @@
           </div>
           <p class="ritual__desc">A body exfoliation treatment that removes dead skin cells, leaving your skin feeling softer, smoother and renewed.</p>
           <span class="ritual__time">45 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Body Scrub" aria-label="Book Body Scrub">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Body%20Scrub." target="_blank" rel="noopener" aria-label="Book Body Scrub">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1720118509152-2df877673bee?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">07</span>
@@ -471,7 +454,7 @@
           </div>
           <p class="ritual__desc">A special wellness experience together: two massages, side by side, in a private room designed for couples to relax and unwind.</p>
           <span class="ritual__time">90 min</span>
-          <button class="ritual__cta" data-reserve data-ritual="Couples Spa" aria-label="Book Couples Spa">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Couples%20Spa." target="_blank" rel="noopener" aria-label="Book Couples Spa">Book</a>
         </li>
         <li class="ritual" data-img="https://images.unsplash.com/photo-1604478578618-57d582bfb230?auto=format&fit=crop&w=700&q=75" data-reveal>
           <span class="ritual__num">08</span>
@@ -482,7 +465,7 @@
           </div>
           <p class="ritual__desc">Warm, bubbling water in a relaxing Jacuzzi setting. Enjoy it as a standalone experience or add it to your massage session.</p>
           <span class="ritual__time">Per package</span>
-          <button class="ritual__cta" data-reserve data-ritual="Jacuzzi" aria-label="Book Jacuzzi">Book</button>
+          <a class="ritual__cta" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%3A%20Jacuzzi." target="_blank" rel="noopener" aria-label="Book Jacuzzi">Book</a>
         </li>
       </ol>
 
@@ -575,7 +558,7 @@
             </div>
           </dl>
           <div class="visit__actions" data-reveal>
-            <button class="btn btn--solid" data-reserve>Book Now</button>
+            <a class="btn btn--solid" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
             <a class="link" href="https://www.google.com/maps/search/?api=1&query=Eva+International+Spa+Koramangala+Bengaluru" target="_blank" rel="noopener">Get directions</a>
             <a class="link" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20have%20a%20question." target="_blank" rel="noopener">WhatsApp us</a>
           </div>
@@ -673,7 +656,7 @@
         <p class="footer__lead">Ready to relax? <br>Your spa experience awaits.</p>
         <p class="footer__note">Take a break from everyday stress. Treat yourself to a refreshing massage and luxury wellness experience at EVA International Spa, Koramangala.</p>
         <div class="footer__cta-row">
-          <button class="btn btn--light footer__book" data-reserve>Book Now</button>
+          <a class="btn btn--light footer__book" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
           <a class="footer__ghost" href="tel:+918884666184"><svg aria-hidden="true"><use href="#phone"/></svg>Call</a>
           <a class="footer__ghost" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a>
         </div>
@@ -715,90 +698,21 @@
   </footer>
 
   <!-- ============ FLOATING UI ============ -->
-  <button class="float-reserve" id="floatReserve" data-reserve>Book Now</button>
+  <a class="float-reserve" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener" id="floatReserve">Book Now</a>
   <a class="float-wa" id="floatWa" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
     <svg aria-hidden="true"><use href="#whatsapp"/></svg>
   </a>
   <nav class="dock" id="dock" aria-label="Quick actions">
     <a class="dock__btn" href="tel:+918884666184"><svg aria-hidden="true"><use href="#phone"/></svg><span>Call</span></a>
     <a class="dock__btn" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whatsapp"/></svg><span>WhatsApp</span></a>
-    <button class="dock__main" data-reserve>Book Now</button>
+    <a class="dock__main" href="https://wa.me/918884666184?text=Hello%20EVA%2C%20I%20would%20like%20to%20book%20a%20massage." target="_blank" rel="noopener">Book Now</a>
   </nav>
   <button class="to-top" id="toTop" aria-label="Back to top">
     <svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
   </button>
 
-  <!-- ============ BOOKING PANEL ============ -->
-  <div class="reserve" id="reserve" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
-    <div class="reserve__backdrop" data-close></div>
-    <div class="reserve__panel" data-lenis-prevent>
-      <div class="reserve__grab" aria-hidden="true"><span></span></div>
-      <button class="reserve__close" data-close aria-label="Close">
-        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-      </button>
-      <p class="kicker">Book a Visit</p>
-      <h2 class="title" id="reserveTitle">Book Your <br><em>Massage</em></h2>
-      <ol class="reserve__steps">
-        <li>Fill in the details below.</li>
-        <li>Tap the button. WhatsApp opens with your message ready.</li>
-        <li>Press send. We confirm your time within minutes.</li>
-      </ol>
-      <form class="reserve__form" id="reserveForm" autocomplete="on">
-        <label class="field">
-          <span>Massage</span>
-          <select name="ritual" required>
-            <option value="" selected disabled>Choose a massage</option>
-            <option>Deep Tissue Massage</option>
-            <option>Swedish Massage</option>
-            <option>Thai Massage</option>
-            <option>Aromatherapy Massage</option>
-            <option>Balinese Massage</option>
-            <option>Body Scrub</option>
-            <option>Couples Spa</option>
-            <option>Jacuzzi</option>
-            <option>Not sure, please suggest</option>
-          </select>
-        </label>
-        <div class="field-row">
-          <label class="field">
-            <span>Date</span>
-            <input type="date" name="date" required>
-          </label>
-          <label class="field">
-            <span>Time</span>
-            <select name="time" required>
-              <option value="" selected disabled>Choose a time</option>
-              <option>Morning (9 AM — 12 PM)</option>
-              <option>Afternoon (12 — 4 PM)</option>
-              <option>Evening (4 — 7 PM)</option>
-              <option>Night (7 — 10 PM)</option>
-            </select>
-          </label>
-        </div>
-        <div class="field-row">
-          <label class="field">
-            <span>Number of people</span>
-            <select name="guests">
-              <option>1 person</option>
-              <option>2 people</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Your name</span>
-            <input type="text" name="name" placeholder="Your full name" required>
-          </label>
-        </div>
-        <button class="btn btn--solid btn--block reserve__submit" type="submit">
-          <svg aria-hidden="true"><use href="#whatsapp"/></svg>
-          Send Booking on WhatsApp
-        </button>
-        <a class="reserve__call" href="tel:+918884666184">Prefer to talk? Call us on +91 88846 66184</a>
-      </form>
-    </div>
-  </div>
-
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=9e5a132"></script>
-  <script type="module" src="js/content.js?v=9e5a132"></script>
+  <script src="js/main.js?v=20261218"></script>
+  <script type="module" src="js/content.js?v=20261218"></script>
 </body>
 </html>

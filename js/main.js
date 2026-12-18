@@ -1,6 +1,5 @@
 /* EVA International Spa — interactions */
 (() => {
-  const WHATSAPP_NUMBER = "918884666184";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -87,19 +86,6 @@
       heroFrame.style.translate = `${x * -22}px ${y * -14}px`;
     });
     $("#hero").addEventListener("pointerleave", () => { heroFrame.style.translate = ""; });
-  }
-
-  /* ---------- Hero: the next fortnight as choosable days ---------- */
-  const heroDay = $("#heroDay");
-  const toISO = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  for (let i = 0; i < 14; i++) {
-    const d = new Date();
-    d.setDate(d.getDate() + i);
-    const label = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-    const opt = document.createElement("option");
-    opt.value = toISO(d);
-    opt.textContent = i === 0 ? `Today, ${label}` : i === 1 ? `Tomorrow, ${label}` : label;
-    heroDay.appendChild(opt);
   }
 
   /* ---------- Scroll-driven UI ---------- */
@@ -344,101 +330,23 @@
   });
   $(".menu__nav").addEventListener("mouseleave", () => showScene(null));
 
-  /* ---------- Reservation ---------- */
-  const reserve = $("#reserve");
-  const reserveForm = $("#reserveForm");
-  const today = new Date();
-  const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  $$('input[type="date"]').forEach((input) => { input.min = iso; });
+  // Every "Book" button is a plain WhatsApp link; the two inside the menu also close it.
+  $$(".menu__reserve, .menu__book").forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
-  const openReserve = (ritual) => {
-    closeMenu();
-    if (ritual) reserveForm.ritual.value = ritual;
-    reserve.classList.add("is-open");
-    reserve.setAttribute("aria-hidden", "false");
-    document.body.classList.add("is-locked");
-    lenis && lenis.stop();
-    if (canHover) setTimeout(() => (reserveForm.ritual.value ? reserveForm.date : reserveForm.ritual).focus({ preventScroll: true }), 500);
+  /* ---------- Google Ads: count calls and WhatsApp chats ----------
+     Listens on the whole page, so links redrawn from the admin panel are counted too. */
+  const CONVERSIONS = {
+    call: "AW-17019901116/DRvNCLP9770dELyp3LM_",     // "Click to call (4)"
+    whatsapp: "AW-17019901116/XIfnCKfn9r0dELyp3LM_", // "Contact (1)"
   };
-  const closeReserve = () => {
-    reservePanel.style.transform = "";
-    reserve.classList.remove("is-open");
-    reserve.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("is-locked");
-    lenis && lenis.start();
-  };
-
   document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-reserve]");
-    if (btn) openReserve(btn.dataset.ritual);
-  });
-  $$("[data-close]", reserve).forEach((el) => el.addEventListener("click", closeReserve));
-
-  // Phones: pull the booking sheet down by its handle to close it.
-  const reservePanel = $(".reserve__panel");
-  const grab = $(".reserve__grab");
-  let dragY = null;
-  grab.addEventListener("pointerdown", (e) => {
-    dragY = e.clientY;
-    try { grab.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
-    reservePanel.classList.add("is-dragging");
-  });
-  grab.addEventListener("pointermove", (e) => {
-    if (dragY === null) return;
-    reservePanel.style.transform = `translateY(${Math.max(0, e.clientY - dragY)}px)`;
-  });
-  const endDrag = (e) => {
-    if (dragY === null) return;
-    const pulled = e.clientY - dragY;
-    dragY = null;
-    reservePanel.classList.remove("is-dragging");
-    if (pulled > 90) closeReserve();
-    else reservePanel.style.transform = "";
-  };
-  grab.addEventListener("pointerup", endDrag);
-  grab.addEventListener("pointercancel", endDrag);
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    closeReserve();
-    closeMenu();
-  });
-
-  const formatDate = (value) => {
-    if (!value) return "";
-    const [y, m, d] = value.split("-").map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
-  };
-
-  const sendToWhatsApp = (lines) => {
-    // Blank strings are kept on purpose: they are the empty line after the greeting.
-    const text = encodeURIComponent(lines.filter((l) => l != null).join("\n"));
-    const url = `https://wa.me/${window.EVA_WHATSAPP || WHATSAPP_NUMBER}?text=${text}`;
-    // In-app browsers (Instagram, Facebook) often block new windows; open WhatsApp in this tab instead.
-    const win = window.open(url, "_blank");
-    if (win) win.opener = null;
-    else window.location.href = url;
-  };
-
-  reserveForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const f = reserveForm;
-    sendToWhatsApp([
-      "Hello EVA, I would like to book a massage.",
-      "",
-      `Massage: ${f.ritual.value}`,
-      `Date: ${formatDate(f.date.value)}`,
-      `Time: ${f.time.value}`,
-      `People: ${f.guests.value}`,
-      `Name: ${f.name.value.trim()}`,
-    ]);
-  });
-
-  // Hero bar hands over to the full panel, carrying what the guest already chose.
-  $("#heroBooking").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const hb = e.currentTarget;
-    if (hb.day.value) reserveForm.date.value = hb.day.value;
-    openReserve(hb.ritual.value);
+    const link = e.target.closest("a[href]");
+    if (!link || typeof window.gtag !== "function") return;
+    const kind = link.matches('[href^="tel:"]') ? "call"
+      : link.matches('[href*="wa.me/"]:not(.credit__pill)') ? "whatsapp" // the pill is svayam.ai's own chat
+      : null;
+    if (kind) window.gtag("event", "conversion", { send_to: CONVERSIONS[kind], value: 1.0, currency: "INR" });
   });
 
   $("#year").textContent = String(new Date().getFullYear());

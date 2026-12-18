@@ -104,6 +104,9 @@ function applyWhy(w) {
   });
 }
 
+// WhatsApp chat with the massage name already typed in.
+const bookUrl = (name) => `https://wa.me/${shown.waDigits}?text=${encodeURIComponent(`Hello EVA, I would like to book: ${name}.`).replace(/'/g, "%27")}`;
+
 function applyServices(s) {
   const visible = (s.items || []).filter((it) => it && it.name && !it.hidden);
   if (!visible.length) return;
@@ -119,19 +122,9 @@ function applyServices(s) {
       </div>
       <p class="ritual__desc">${esc(it.description)}</p>
       <span class="ritual__time">${esc(it.duration)}</span>
-      <button class="ritual__cta" data-reserve data-ritual="${esc(it.name)}" aria-label="Book ${esc(it.name)}">Book</button>
+      <a class="ritual__cta" href="${bookUrl(it.name)}" target="_blank" rel="noopener" aria-label="Book ${esc(it.name)}">Book</a>
     </li>`).join("");
   window.evaReveal ? window.evaReveal($$(".ritual", list)) : $$(".ritual", list).forEach((el) => el.classList.add("is-in"));
-
-  // Booking forms list the same massages.
-  $$('select[name="ritual"]').forEach((sel) => {
-    const keep = sel.value;
-    const placeholder = sel.options[0].outerHTML;
-    sel.innerHTML = placeholder
-      + visible.map((it) => `<option>${esc(it.name)}</option>`).join("")
-      + "<option>Not sure, please suggest</option>";
-    sel.value = [...sel.options].some((o) => o.value === keep) ? keep : "";
-  });
 
   // Footer shows the first four.
   const col = $$(".footer__col")[0];
@@ -170,7 +163,6 @@ function applyContact(c) {
   if (c.whatsapp) {
     const digits = phoneDigits(c.whatsapp);
     $$(`a[href*="wa.me/${shown.waDigits}"]`).forEach((a) => { a.href = a.href.replace(`wa.me/${shown.waDigits}`, `wa.me/${digits}`); });
-    window.EVA_WHATSAPP = digits;
     shown.waDigits = digits;
   }
   if (c.email) {

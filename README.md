@@ -9,8 +9,9 @@ Built by [svayam.ai](https://wa.me/918095762180).
 **Website**
 - Editorial design inspired by world-class hotel sites: serif typography, a cinematic hero with an opening lotus animation, film grain and lamp glow
 - Two-panel menu where each link reveals its photo inside a different animated shape (stepped bars, arch, interlocking circles, ring)
-- Booking flow that ends in a ready-to-send WhatsApp message
-- Built for phones first: a bottom action dock, a swipeable photo gallery and reviews, a booking sheet you can drag to close, and safe areas for notched iPhones
+- Every Book button opens WhatsApp with the message already typed, including the massage name
+- Google Ads tracking: the Google tag is in `index.html`; calls and WhatsApp clicks are counted at the end of `js/main.js`
+- Built for phones first: a bottom action dock, a swipeable photo gallery and reviews, and safe areas for notched iPhones
 - Separate layouts for phones, foldables (Galaxy Fold folded and open), iPads and desktop
 
 **Admin panel (`/admin`)**
