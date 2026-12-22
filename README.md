@@ -11,6 +11,7 @@ Built by [svayam.ai](https://wa.me/918095762180).
 - Two-panel menu where each link reveals its photo inside a different animated shape (stepped bars, arch, interlocking circles, ring)
 - Every Book button opens WhatsApp with the message already typed, including the massage name
 - Enquiry form in the Contact section that opens WhatsApp with the details filled in
+- Relaxing background music (original track, `assets/relaxing-music.mp3`) that starts when the visitor taps "Tap to enter" on the opening screen (browsers block sound before a tap), with an on/off button in the header
 - Google Ads tracking: the Google tag is in `index.html`; calls, WhatsApp clicks and sent enquiries are counted at the end of `js/main.js`
 - Built for phones first: a bottom action dock, a swipeable photo gallery and reviews, and safe areas for notched iPhones
 - Separate layouts for phones, foldables (Galaxy Fold folded and open), iPads and desktop

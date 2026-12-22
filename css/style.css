@@ -200,6 +200,13 @@ em { font-style: italic; }
 .header__call { font-size: 14px; letter-spacing: 0.02em; opacity: 0.9; transition: opacity 0.4s; }
 .header__call:hover { opacity: 1; }
 
+.header__sound { --on: 0; --off: 1; width: 40px; height: 40px; display: grid; place-items: center; margin-right: -12px; opacity: 0.9; transition: opacity 0.4s; }
+.header__sound:hover { opacity: 1; }
+.header__sound svg { width: 22px; height: 22px; }
+.header__sound.is-playing { --on: 1; --off: 0; } /* variables reach inside the shared icon */
+.sound__on { opacity: var(--on); transition: opacity 0.4s; }
+.sound__off { opacity: var(--off); transition: opacity 0.4s; }
+
 .header__reserve { height: 42px; padding: 0 24px; background: #f5ede1; color: var(--ink); }
 .header__reserve:hover { background: #fff; }
 .header.is-solid .header__reserve { background: var(--taupe); color: #fff; }
@@ -445,6 +452,27 @@ em { font-style: italic; }
   opacity: 0;
   animation: introFade 1.4s var(--ease) 1.3s forwards;
 }
+
+.intro__enter {
+  display: none;
+  margin-top: 44px;
+  min-height: 48px;
+  padding: 0 34px;
+  border: 1px solid rgba(194, 160, 115, 0.6);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f1e3cc;
+  opacity: 0;
+  animation: introFade 0.9s var(--ease) 1.1s forwards;
+}
+/* Only shown when the browser wants a tap before it plays sound. */
+.intro.is-asking { cursor: pointer; }
+.intro.is-asking .intro__enter { display: block; }
+.intro__enter:hover { background: rgba(194, 160, 115, 0.16); }
+/* It is focused on opening, so a brighter border instead of a second ring. */
+.intro__enter:focus-visible { outline: none; border-color: var(--gold); }
 
 @keyframes lotusDraw { to { stroke-dashoffset: 0; } }
 @keyframes introWord { to { opacity: 1; letter-spacing: 0.52em; margin-right: -0.52em; } }
@@ -1480,6 +1508,7 @@ body { -webkit-tap-highlight-color: transparent; }
   .header__call { display: none; }
   .header__phone { display: grid; }
   .header__right { gap: 16px; }
+  .header__sound { margin-right: -14px; }
 
   /* Menu becomes a dark, full-screen sheet with quick actions */
   .menu { grid-template-columns: 1fr; background: var(--espresso); color: #f5ede1; }

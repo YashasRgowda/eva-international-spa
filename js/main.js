@@ -45,6 +45,79 @@
     scrollToTarget(el);
   });
 
+  /* ---------- Relaxing music ----------
+     Browsers refuse sound until the visitor touches the page, so it starts by itself where that is
+     allowed. Otherwise the opening curtain asks for a tap, and that tap starts it.
+     Turning it off lasts for this visit; the next visit plays it again. */
+  const musicBtn = $("#musicBtn");
+  const music = new Audio();
+  music.preload = "none"; // nothing is downloaded until it is about to play
+  music.loop = true;
+  music.src = "/assets/relaxing-music.mp3";
+  const MUSIC_VOLUME = 0.6;
+  let fade = 0;
+  let resumeMusic = false;
+  let musicOff = false;
+  try { musicOff = sessionStorage.getItem("eva-music") === "off"; } catch (e) { /* storage blocked */ }
+
+  const fadeTo = (target, ms, done) => {
+    cancelAnimationFrame(fade);
+    const from = music.volume;
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, Math.max(0, (t - t0) / ms));
+      music.volume = from + (target - from) * p; // iPhones ignore this; the file itself is quiet
+      if (p < 1) fade = requestAnimationFrame(step);
+      else if (done) done();
+    };
+    fade = requestAnimationFrame(step);
+  };
+  const showMusic = (on) => {
+    musicBtn.classList.toggle("is-playing", on);
+    const label = on ? "Turn music off" : "Turn music on";
+    musicBtn.setAttribute("aria-label", label);
+    musicBtn.title = label;
+  };
+  // Also covers the phone pausing it, for example when headphones are unplugged.
+  music.addEventListener("pause", () => showMusic(false));
+  const playMusic = () => {
+    if (music.paused) music.volume = 0;
+    return music.play().then(() => { showMusic(true); fadeTo(MUSIC_VOLUME, 2500); stopWaiting(); });
+  };
+
+  const GESTURES = ["pointerup", "click", "keydown"];
+  const onGesture = (e) => {
+    // The button decides for itself, and a call or WhatsApp tap leaves the page anyway.
+    if (e.target.closest && e.target.closest('#musicBtn, a[href^="tel:"], a[href*="wa.me/"]')) return;
+    playMusic().catch(() => { /* not allowed yet, wait for the next one */ });
+  };
+  const stopWaiting = () => GESTURES.forEach((type) => document.removeEventListener(type, onGesture, true));
+  let musicBlocked = Promise.resolve(false);
+  if (!musicOff) {
+    GESTURES.forEach((type) => document.addEventListener(type, onGesture, true));
+    musicBlocked = playMusic().then(() => false, (err) => err.name === "NotAllowedError");
+  }
+
+  musicBtn.addEventListener("click", () => {
+    const turnOn = !musicBtn.classList.contains("is-playing");
+    stopWaiting();
+    try { sessionStorage.setItem("eva-music", turnOn ? "on" : "off"); } catch (e) { /* storage blocked */ }
+    if (turnOn) playMusic().catch(() => showMusic(false));
+    else { showMusic(false); fadeTo(0, 500, () => music.pause()); }
+  });
+
+  // Silence while the visitor is in WhatsApp, on a call or in another tab.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      resumeMusic = musicBtn.classList.contains("is-playing");
+      cancelAnimationFrame(fade);
+      music.pause();
+    } else if (resumeMusic) {
+      resumeMusic = false;
+      playMusic().catch(() => showMusic(false));
+    }
+  });
+
   /* ---------- Opening curtain + hero intro ---------- */
   const heroImg = $(".hero__media img");
   const intro = $("#intro");
@@ -60,14 +133,23 @@
   let introSeen = false;
   try { introSeen = sessionStorage.getItem("eva-intro") === "1"; } catch (e) { /* storage blocked */ }
 
-  if (introSeen || reduceMotion || !intro) {
-    intro && intro.remove();
-    heroReady.then(start);
-  } else {
+  // The answer is instant when sound is refused; a slow download must not hold the page back.
+  Promise.race([musicBlocked, wait(400).then(() => false)]).then((askForTap) => {
+    if (!askForTap && (introSeen || reduceMotion)) {
+      intro.remove();
+      heroReady.then(start);
+      return;
+    }
     document.body.classList.add("is-locked");
     lenis && lenis.stop();
-    const tapToSkip = new Promise((r) => intro.addEventListener("click", r, { once: true }));
-    Promise.all([heroReady, Promise.race([wait(2000), tapToSkip])]).then(() => {
+    if (askForTap) {
+      intro.classList.add("is-asking");
+      intro.removeAttribute("aria-hidden");
+      $("#introEnter").focus({ preventScroll: true });
+    }
+    // Nobody gets stuck: without a tap the curtain still opens, and the first tap after that starts the music.
+    const tapped = new Promise((r) => intro.addEventListener("click", r, { once: true }));
+    Promise.all([heroReady, Promise.race([wait(askForTap ? 8000 : 2000), tapped])]).then(() => {
       intro.classList.add("is-done");
       start();
       document.body.classList.remove("is-locked");
@@ -75,7 +157,7 @@
       try { sessionStorage.setItem("eva-intro", "1"); } catch (e) { /* storage blocked */ }
       setTimeout(() => intro.remove(), 1500);
     });
-  }
+  });
 
   /* ---------- Hero: depth that follows the cursor ---------- */
   const heroFrame = $(".hero__frame");
